@@ -2,6 +2,7 @@
 
 **[Home](Home)**
 **[Executive Summary](Executive-Summary)**
+**[Decision Frames](Decision-Frames)**
 
 ---
 
@@ -15,7 +16,7 @@
 
 ### System Components
 
-- [Persona & Star Strategy](Persona)
+- [Persona & Engagement Model](Persona)
 - [Knowledge Base & RAG](Knowledge-Base)
 - [Send Pipeline](Send-Pipeline)
 - [Dashboard](Dashboard)

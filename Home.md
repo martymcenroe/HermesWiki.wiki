@@ -5,6 +5,8 @@ Hermes is a personal email-triage system for inbound recruiter outreach. It runs
 > **First time here? Read the [Executive Summary](Executive-Summary)** — the five-minute version of this wiki.
 >
 > Want to see how decisions get made? **[Decision Frames](Decision-Frames)** extracts the reusable logic underneath the ADR set.
+>
+> Reviewing for security or safety? Start with **[Guardrails & Evaluation](Guardrails-and-Evaluation)**, then the threat-model pages: **[OWASP LLM & Agentic Top 10](OWASP-LLM-and-Agentic-Top-10)**, **[MITRE ATT&CK/ATLAS](MITRE-ATTACK-and-ATLAS-Mapping)**, **[NIST Alignment](NIST-Alignment)**.
 
 ```mermaid
 flowchart TD
@@ -74,13 +76,15 @@ Estimated $5-7/month (Bedrock + SES). All Cloudflare services on free tier.
 
 See [Cost Management](Cost-Management) for per-message breakdown and budget monitoring.
 
-## Recent Highlights
+## In production
 
-- **1,600+ tests** across 90 test suites — comprehensive coverage of all modules
-- **5 CloudWatch alarms** with SNS alerting for SQS, DLQ, Lambda errors, latency, throttles
-- **Hostile tone gate** — 27-phrase blocklist prevents sarcasm and bridge-burning
-- **Auto-forward** — starred recruiter interview emails forwarded to owner
-- **Send-side idempotency** — DLQ replay can't cause duplicate sends
-- **Cron observability** — `cron_log` table with structured `result_detail` JSON
-- **9-module dedup refactor** — eliminated duplication across shared modules
-- **`needs_reply` labels** — starred recruiter inbound emails flagged for attention
+Numbers from the live system, not projections:
+
+- **1,424 conversations** handled and **6,400+ replies** sent — with **zero recorded failed sends**.
+- **~24M tokens** across **3,150+ model calls** over 100+ days of operation, validating the ~$5/month running cost against actuals.
+- **3,950+ scheduled runs** (cron), 8 failures — **99.8% completion**.
+- **1,600+ automated tests** across 90 suites gate every change.
+- A two-stage **Haiku → Sonnet** pipeline separates cheap structured work (intent, extraction) from expensive generation.
+- Threat-modeled against the **[OWASP LLM & Agentic Top 10](OWASP-LLM-and-Agentic-Top-10)**, **[MITRE ATT&CK / ATLAS](MITRE-ATTACK-and-ATLAS-Mapping)**, and the **[NIST AI RMF](NIST-Alignment)**.
+
+See [Executive Summary](Executive-Summary) for the full production picture and [Guardrails & Evaluation](Guardrails-and-Evaluation) for how response quality is measured.

@@ -355,7 +355,7 @@ Labels attached to conversations (`needs_reply`, `demo`, custom labels). Used by
 ## Related Pages
 
 - [Send Pipeline](Send-Pipeline) — The 5 outbound email paths
-- [Persona & Star Strategy](Persona) — AI behavioral rules
+- [Persona & Engagement Model](Persona) — AI behavioral rules
 - [Security & Safety](Security) — Threat model, HMAC auth, quality gates
 - [Deployment](Deployment) — Setup instructions for both clouds
 - [ADR-0001: RAG Stays on Cloudflare](ADR-0001-RAG-Stays-on-Cloudflare) — Why knowledge retrieval doesn't move to AWS

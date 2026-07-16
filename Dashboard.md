@@ -249,6 +249,6 @@ All pokes go from the operator's inbound address. The Cloudflare send_email bind
 ## Related Pages
 
 - [State Machine](Conversation-State-Machine) -- How states drive conversation behavior
-- [Persona & Star Strategy](Persona) -- What the AI says and why
+- [Persona & Engagement Model](Persona) -- What the AI says and why
 - [API Reference](API-Reference) -- All dashboard API endpoints
 - [Security & Safety](Security) -- Auth, RBAC, anonymization details

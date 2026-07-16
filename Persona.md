@@ -1,10 +1,12 @@
-# Persona
+# Persona & Engagement Model
 
 The persona is the voice and behavior layer that shapes how Hermes responds to inbound recruiter email. It defines the tone, the qualifying ask, and the boundaries around what the system will and will not do in a conversation.
 
-## Goal
+## The engagement model
 
-Hermes manages high-volume recruiter outreach on the operator's behalf. Each conversation moves toward a small qualifying gesture — a GitHub star on the operator's public GitHub project — before the operator invests significant effort. Recruiters who take the 30 seconds to star the repo self-select into a higher-touch conversation; the rest receive courteous but bounded responses.
+The design problem underneath Hermes is one of **incentive design**: how do you triage a firehose of recruiter email without being rude, and without spending hours you don't have on messages that may lead nowhere?
+
+The mechanism is a small reciprocity signal. Each pre-star conversation asks for one low-cost gesture — a GitHub star on the operator's public project — before the operator invests real effort. It costs a recruiter about 30 seconds; it costs nothing to those who ignore it, who still receive courteous, bounded replies. Recruiters who take the step self-select into higher-touch attention. The star is a *filter, not the objective* — once verified, the ask disappears entirely and the system shifts to a cooperative posture.
 
 ## Voice
 

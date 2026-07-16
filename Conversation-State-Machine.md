@@ -174,6 +174,6 @@ Each state transition triggers an action that determines the AI's response type.
 ## Related Pages
 
 - [Architecture](Architecture) -- Where the state machine fits in the pipeline
-- [Persona & Star Strategy](Persona) -- How state drives AI behavior
+- [Persona & Engagement Model](Persona) -- How state drives AI behavior
 - [Send Pipeline](Send-Pipeline) -- Follow-up escalation and ghost-to-reinit
 - [Dashboard Guide](Dashboard) -- Managing conversations through their lifecycle

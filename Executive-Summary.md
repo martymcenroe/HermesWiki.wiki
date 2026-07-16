@@ -17,9 +17,27 @@ For the data flow see [Architecture](Architecture). For the conversation logic s
 
 ---
 
+## Track record
+
+Real numbers from the live system, not projections:
+
+| Metric | Value |
+|---|---|
+| Conversations handled | 1,424 |
+| Replies sent | 6,401 — with **0 recorded failed sends** |
+| — of which AI-generated | 1,317 (the rest are deterministic templates) |
+| Inbound messages processed | 2,953 |
+| Model calls / tokens | 3,150+ calls, ~24M tokens, over 104 days |
+| Scheduled runs (cron) | 3,954, with 8 failures — **99.8% completion** |
+| Automated tests | 1,600+ across 90 suites |
+
+It runs unattended: the operator's involvement is the attention queue, not the plumbing.
+
+---
+
 ## What it costs
 
-Observed at a few hundred messages per month:
+Observed at a few hundred messages per month (the token figures above are the actuals these estimates are calibrated against):
 
 | Volume | Bedrock | SES | Monthly Total |
 |---|---|---|---|

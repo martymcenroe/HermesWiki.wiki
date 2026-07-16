@@ -61,7 +61,7 @@ Max 7 sentences. Filtered to exclude URLs and ellipsis-only lines.
 
 ### 3. Star Push Validation (Context-Dependent)
 
-**Pre-star** (`star_verified = false`): Response MUST contain the repo URL (`github.com/martymcenroe/AssemblyZero`) OR both "star" and "repo"/"github". This is the prime directive — every email pushes the star.
+**Pre-star** (`star_verified = false`): Response MUST contain the repo URL (`github.com/martymcenroe/AssemblyZero`) OR both "star" and "repo"/"github". Pre-star, every reply carries the qualifying ask; this gate enforces that it isn't silently dropped.
 
 **Post-star** (`star_verified = true`): Response must NOT mention stars, GitHub, or AssemblyZero. The star demand stops the moment they've starred. Leaking star references into post-star conversations breaks the persona shift.
 
@@ -135,6 +135,38 @@ The `github_username` intent requires actual username provision — not just Git
 - **Trusted declarations**: "my github username is X" → accepted without API verification
 - **Verified declarations**: "github: X", "I'm X on github" → requires GitHub API verification (`GET /users/{username}`)
 - **Skip words**: 110+ common English words excluded from candidate matching
+
+---
+
+## Evaluation
+
+Evaluation here is **layered and continuous**, not a single held-out benchmark — appropriate for a system whose "correct output" is a judgment call about tone and fit, not a labelable answer. Four layers, fastest feedback to slowest:
+
+### 1. The correction loop, measured
+
+Every quality-gate failure is logged per message (`gate_failures`, `retry_count`, `error_notes`), so the gates' effectiveness is observable in production, not assumed. Across the AI-generated replies sent so far:
+
+| Corrections needed | Share of AI drafts |
+|---|:---:|
+| 0 — passed on the first try | ~49% |
+| resolved within 2 corrections | ~97% |
+| hit the 3-retry cap → escalate to human | ~3% |
+
+This makes the gates a **live quality gauge**, not just a safety net: a rising cap-hit rate concentrated in one class of recruiter is the earliest signal that the persona is failing on that class.
+
+### 2. An independent audit pass
+
+A separate Sonnet pipeline audits generated output *after* the gates — stripping star references from post-star drafts, catching false "I see you starred" confirmations, and proposing actions for operator approval. In token terms it is the **largest consumer in the system**: roughly 20M of ~24M total tokens and 2,500 of ~3,150 model calls. The system spends far more inference on checking its own output than on producing the first draft.
+
+### 3. A human rating loop
+
+The operator scores individual responses on a 1–5 scale (`response_ratings`); low scores drive prompt and gate changes. It is small and deliberate — this is the **ground-truth signal** the automated layers are tuned against.
+
+### 4. Regression tests
+
+1,600+ automated tests across 90 suites gate every change, concentrated on the components most likely to silently regress a prompt tweak: the rate extractor, the state machine, the quality gates themselves, and the persona/prompt builder.
+
+**The honest tradeoff:** there is no large labeled offline eval set with automated scoring. For a single-operator system whose quality bar is one person's voice, the human rating loop *is* the eval set — which means evaluation depth scales with operator attention, not automatically. [ADR-0002](ADR-0002-LLM-Judge-Quality-Gate) below is the proposed path to close that gap.
 
 ---
 
