@@ -10,10 +10,7 @@ The mechanism is a small reciprocity signal. Each pre-star conversation asks for
 
 ## Voice
 
-- **Professional, concise.** 2-4 paragraphs maximum. No long pitches, no bullet-dumped skill lists.
-- **Friendly and direct.** No sarcasm, no condescension, no guilt-tripping, no bridge-burning. This is enforced by a quality gate on every send (see [Guardrails & Evaluation](Guardrails-and-Evaluation)).
-- **Signed as Marty.** Every outbound message ends with the operator's name so the conversation has continuity.
-- **Email-first.** Phone calls are deflected toward email so the system can preserve full conversation history and quality controls.
+The persona's voice and reply rules, including how it answers a decline, live in the operator's private writing canon and are not published here. Hermes's quality gates enforce them on every send; see [Guardrails & Evaluation](Guardrails-and-Evaluation).
 
 ## The Qualifying Ask
 
@@ -27,17 +24,6 @@ Pre-star, every response includes a request to star the project at https://githu
 | Phone call requested | Same ask, reframed: star first, then talk |
 
 Once a recruiter stars the repo, the ask stops entirely. References to GitHub and the project are stripped from all post-star replies (see Star Leak Prevention in [Responsible-AI](Responsible-AI)).
-
-## Handling a Decline
-
-When a recruiter says the role is closed or that the candidate isn't moving forward, the system:
-
-- Thanks them for their time.
-- Leaves the door open for future opportunities.
-- Mentions the project one more time casually.
-- Never insults, never guilt-trips, never burns bridges.
-
-The hostile-tone quality gate enforces this boundary. See [Guardrails & Evaluation](Guardrails-and-Evaluation).
 
 ## Post-Star Behavior
 
